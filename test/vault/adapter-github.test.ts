@@ -31,6 +31,7 @@ async function createTarball(
     content?: string;
   }>,
   prefix = "owner-repo-sha123",
+  gzip = true,
 ): Promise<Buffer> {
   const tmpDir = await fsp.mkdtemp(path.join(os.tmpdir(), "vault-gh-test-"));
   try {
@@ -46,15 +47,8 @@ async function createTarball(
       relPaths.push(path.join(prefix, entry.relativePath));
     }
 
-    if (relPaths.length === 0) {
-      // Empty tarball
-      const tarPath = path.join(tmpDir, "out.tar.gz");
-      await tar.c({ gzip: true, cwd: tmpDir, file: tarPath }, [prefix]);
-      return await fsp.readFile(tarPath);
-    }
-
-    const tarPath = path.join(tmpDir, "out.tar.gz");
-    await tar.c({ gzip: true, cwd: tmpDir, file: tarPath }, [prefix]);
+    const tarPath = path.join(tmpDir, gzip ? "out.tar.gz" : "out.tar");
+    await tar.c({ gzip, cwd: tmpDir, file: tarPath }, [prefix]);
     return await fsp.readFile(tarPath);
   } finally {
     await fsp.rm(tmpDir, { recursive: true, force: true });
@@ -134,11 +128,18 @@ This is a private note. It should not be returned.
 `;
 
 describe("GitHubVaultAdapter — basic filtering", () => {
-  it("returns public notes and filters private notes", async () => {
-    const tarball = await createTarball([
-      { relativePath: "notes/public-note.md", content: PUBLIC_NOTE },
-      { relativePath: "notes/private-note.md", content: PRIVATE_NOTE },
-    ]);
+  it.each([
+    ["gzip", true],
+    ["plain tar", false],
+  ])("returns only public notes in a %s archive", async (_, gzip) => {
+    const tarball = await createTarball(
+      [
+        { relativePath: "notes/public-note.md", content: PUBLIC_NOTE },
+        { relativePath: "notes/private-note.md", content: PRIVATE_NOTE },
+      ],
+      "owner-repo-sha123",
+      gzip,
+    );
     mockFetch(tarball);
 
     const adapter = new GitHubVaultAdapter({
@@ -150,6 +151,25 @@ describe("GitHubVaultAdapter — basic filtering", () => {
     const notes = await adapter.getPublicNotes();
     expect(notes).toHaveLength(1);
     expect(notes[0].slug).toBe("public-note");
+  });
+
+  it("skips an oversized note and still reads the following note", async () => {
+    const tarball = await createTarball(
+      [
+        {
+          relativePath: "notes/oversized.md",
+          content: PUBLIC_NOTE + "x".repeat(1024 * 1024),
+        },
+        { relativePath: "notes/z-public-note.md", content: PUBLIC_NOTE },
+      ],
+      "owner-repo-sha123",
+      false,
+    );
+    mockFetch(tarball);
+
+    const adapter = new GitHubVaultAdapter({ owner: "o", repo: "r", token: "t" });
+    const notes = await adapter.getPublicNotes();
+    expect(notes.map((note) => note.slug)).toEqual(["z-public-note"]);
   });
 
   it("ignores root markdown outside notes/", async () => {
