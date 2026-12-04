@@ -28,8 +28,7 @@
  * Per P25: No I/O, no env access at module init.
  */
 
-import * as tar from "tar";
-import { Readable } from "node:stream";
+import { entries as readTarEntries } from "tar/core";
 import { resolveVisibility } from "./fail-closed";
 import { VaultFrontmatterSchema } from "./schema";
 import type { VaultNote, VaultAdapter, VaultFrontmatter, VaultTaxonomy } from "./schema";
@@ -337,96 +336,40 @@ export class GitHubVaultAdapter implements VaultAdapter {
       );
     }
 
-    const arrayBuffer = await response.arrayBuffer();
-    const buffer = Buffer.from(arrayBuffer);
+    const archive = await response.arrayBuffer();
 
     // Parse entries in-memory — collect file contents before async processing
     const entries: Array<{ relPath: string; content: string }> = [];
     const taxonomyEntries: Array<{ relPath: string; content: string }> = [];
     const assets = new Map<string, Buffer>();
 
-    // Detect gzip from magic bytes (0x1f 0x8b)
-    const isGzip = buffer.length >= 2 && buffer[0] === 0x1f && buffer[1] === 0x8b;
+    // The core reader detects gzip automatically and never extracts to disk.
+    for await (const entry of readTarEntries(archive, { strict: true })) {
+      if (!isEntryPathSafe(entry.path, entry.type)) continue;
 
-    await new Promise<void>((resolve, reject) => {
-      const readable = Readable.from(buffer);
-      const parser = new tar.Parser({
-        strict: true,
-        gzip: isGzip,
-        brotli: false,
-        onReadEntry: (entry) => {
-          const rawPath = entry.path;
-          const entryType = entry.type ?? "File";
+      const relPath = stripTarballPrefix(entry.path);
+      const isMarkdown = relPath.startsWith(CONTENT_PREFIX) && relPath.endsWith(".md");
+      const isAsset = isVaultAssetFile(relPath);
+      const isTaxonomy = isTaxonomyPath(relPath);
 
-          if (!isEntryPathSafe(rawPath, entryType)) {
-            entry.resume();
-            return;
-          }
+      if (!isMarkdown && !isAsset && !isTaxonomy) continue;
+      if (isIgnoredPath(relPath)) continue;
 
-          const relPath = stripTarballPrefix(rawPath);
+      // tar limits each body to entry.size. Advancing skips unread bodies.
+      if (entry.size > (isAsset ? MAX_VAULT_ASSET_BYTES : MAX_FILE_BYTES)) continue;
+      const body = Buffer.from(await entry.arrayBuffer());
 
-          const isMarkdown = relPath.startsWith(CONTENT_PREFIX) && relPath.endsWith(".md");
-          const isAsset = isVaultAssetFile(relPath);
-          const isTaxonomy = isTaxonomyPath(relPath);
-
-          if (!isMarkdown && !isAsset && !isTaxonomy) {
-            entry.resume();
-            return;
-          }
-
-          if (isIgnoredPath(relPath)) {
-            entry.resume();
-            return;
-          }
-
-          const chunks: Buffer[] = [];
-          let totalSize = 0;
-
-          entry.on("data", (chunk: Buffer) => {
-            totalSize += chunk.length;
-            if (totalSize > (isAsset ? MAX_VAULT_ASSET_BYTES : MAX_FILE_BYTES)) {
-              entry.destroy(
-                new Error(
-                  `File too large: ${relPath} (>${isAsset ? MAX_VAULT_ASSET_BYTES : MAX_FILE_BYTES} bytes)`
-                )
-              );
-              return;
-            }
-            chunks.push(chunk);
-          });
-
-          entry.on("end", () => {
-            const buffer = Buffer.concat(chunks);
-            if (isAsset) {
-              assets.set(relPath, buffer);
-            } else {
-              const content = buffer.toString("utf8");
-              if (isTaxonomy) {
-                taxonomyEntries.push({ relPath, content });
-              } else {
-                entries.push({ relPath, content });
-              }
-            }
-          });
-
-          entry.on("error", () => {
-            // Skip entries that error (e.g. size-capped)
-          });
-        },
-      });
-
-      parser.on("finish", resolve);
-      parser.on("end", resolve);
-      parser.on("error", reject);
-
-      readable.on("data", (chunk: Buffer) => {
-        parser.write(chunk);
-      });
-      readable.on("end", () => {
-        parser.end();
-      });
-      readable.on("error", reject);
-    });
+      if (isAsset) {
+        assets.set(relPath, body);
+      } else {
+        const content = body.toString("utf8");
+        if (isTaxonomy) {
+          taxonomyEntries.push({ relPath, content });
+        } else {
+          entries.push({ relPath, content });
+        }
+      }
+    }
 
     // Pass 1: resolve every entry (visibility + slug; body not yet rendered)
     const resolved: ResolvedFile[] = [];
