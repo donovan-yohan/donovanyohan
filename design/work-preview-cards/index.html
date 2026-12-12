@@ -19,78 +19,26 @@
       body[data-theme="light"] #stage { background: #f6f8fa; }
       body[data-theme="dark"] #stage { background: #0d1117; }
 
-      .repo-card {
-        --accent: #5865f2;
-        position: relative;
-        width: 1312px;
-        height: 616px;
-        overflow: hidden;
-        display: grid;
-        grid-template-rows: auto 1fr auto;
-        border: 2px solid color-mix(in srgb, var(--accent) 70%, transparent);
-        border-radius: 16px;
-        padding: 76px 84px 56px;
-        box-shadow: 0 30px 90px rgba(1, 4, 9, .12);
-      }
-      body[data-theme="light"] .repo-card { color: #24292f; background: #ffffff; }
-      body[data-theme="dark"] .repo-card { color: #f0f6fc; background: #161b22; box-shadow: 0 30px 90px rgba(1, 4, 9, .35); }
-      .repo-card::before {
-        content: "";
-        position: absolute;
-        inset: auto 0 0;
-        height: 24px;
-        background: linear-gradient(90deg, var(--accent) 0 92%, color-mix(in srgb, var(--accent) 72%, white) 92% 97%, #d4a72c 97% 100%);
-      }
-      .repo-card::after {
-        content: "";
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 10px;
-        background: var(--accent);
-        opacity: .28;
-      }
-      .repo-title {
-        margin: 0;
-        max-width: 1040px;
-        font-size: 72px;
-        line-height: 1.05;
-        letter-spacing: -.055em;
-        font-weight: 760;
-      }
-      .owner { font-weight: 420; opacity: .72; }
-      .repo { font-weight: 830; }
-      .repo-desc {
-        align-self: end;
-        max-width: 980px;
-        margin: 0 0 36px;
-        font-size: 34px;
-        line-height: 1.22;
-        letter-spacing: -.018em;
-        opacity: .78;
-      }
-      .repo-meta {
+      .dicesuki {
         display: flex;
-        gap: 40px;
+        flex-direction: column;
         align-items: center;
-        font-size: 22px;
-        color: color-mix(in srgb, currentColor 64%, transparent);
+        justify-content: center;
+        gap: 22px;
+        background:
+          radial-gradient(circle at 18% 16%, rgba(249,135,151,.13), transparent 34%),
+          radial-gradient(circle at 82% 78%, rgba(156,137,196,.16), transparent 38%),
+          #f3ebe2;
       }
-      .repo-meta span { display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
-      .dot { width: 17px; height: 17px; border-radius: 999px; background: var(--accent); }
-      .repo-icon {
-        position: absolute;
-        top: 68px;
-        right: 80px;
-        width: 132px;
-        height: 132px;
-        display: grid;
-        place-items: center;
-        border-radius: 28px;
-        border: 1px solid color-mix(in srgb, var(--accent) 46%, transparent);
-        color: var(--accent);
-        background: color-mix(in srgb, var(--accent) 10%, transparent);
+      .dicesuki img:first-child { width: 672px; filter: drop-shadow(0 24px 48px rgba(63,29,63,.12)); }
+      .dicesuki img:last-child { width: 768px; }
+      body[data-theme="dark"] .dicesuki {
+        background:
+          radial-gradient(circle at 18% 16%, rgba(249,135,151,.12), transparent 34%),
+          radial-gradient(circle at 82% 78%, rgba(156,137,196,.2), transparent 38%),
+          #1a101d;
       }
-      .repo-icon svg { width: 72px; height: 72px; stroke-width: 1.8; }
+      body[data-theme="dark"] .dicesuki img:first-child { filter: drop-shadow(0 24px 48px rgba(0,0,0,.32)); }
 
       .lexitiles-card {
         width: 1312px;
@@ -176,6 +124,39 @@
       .sample-caption { position: relative; z-index: 1; max-width: 95%; color: #b9aabd; font-size: 25px; line-height: 1.18; }
       .sample-sound-tile:nth-child(2) { --tone: #ff3f68; }
 
+      .art { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+      .art svg { display: block; }
+      .lamp { gap: 12px; background: #130e21; }
+      .lamp img { width: 504px; height: 864px; object-fit: cover; }
+      .soundq { background: #000; color: #f4ebda; font: 800 222px/1 Arial, sans-serif; letter-spacing: -.08em; padding-right: 70px; }
+      .soundq img { width: 410px; }
+      .soundq span { color: #fa5109; }
+      .sudoku { background: #fff; gap: 54px; font: 600 226px/1 Arial, sans-serif; letter-spacing: -.075em; }
+      .sudoku::before, .sudoku::after {
+        --cell: 64px;
+        --box: calc(3 * var(--cell));
+        content: "";
+        position: absolute;
+        width: 100%;
+        height: calc(var(--box) + 4px);
+        background:
+          linear-gradient(90deg, #222 8px, transparent 8px) -4px 0 / var(--box) 100%,
+          linear-gradient(#222 8px, transparent 8px) 0 -4px / 100% var(--box),
+          linear-gradient(90deg, #bbb 4px, transparent 4px) -2px 0 / var(--cell) 100%,
+          linear-gradient(#bbb 4px, transparent 4px) 0 -2px / 100% var(--cell);
+      }
+      .sudoku::before { top: 0; }
+      .sudoku::after { bottom: 0; transform: scaleY(-1); }
+      .ambilight { background: #131021; }
+      .monitor { position: relative; width: 900px; height: 510px; margin-top: -70px; border-radius: 32px; background: #100e19; border: 8px solid #08070e; }
+      .monitor::before, .monitor::after { content: ""; position: absolute; background: linear-gradient(130deg, #ffaf4d 12%, #ff5b64 35%, #bb4df4 62%, #62ddff 90%); }
+      .monitor::before { inset: -40px; border-radius: 60px; filter: blur(92px); opacity: .95; }
+      .monitor::after { inset: 0; border: 26px solid #100e19; border-radius: 24px; }
+      .monitor i { position: absolute; top: 100%; left: 50%; width: 348px; height: 96px; transform: translateX(-50%); background: #100e19; clip-path: polygon(39% 0,61% 0,63% 67%,100% 80%,100% 100%,0 100%,0 80%,37% 67%); }
+      .todos { background: #000; }
+      .todos img { width: 1104px; }
+      .aether { background: radial-gradient(ellipse at 50% 100%, #ba99fa, #5750a6 45%, #1c1b42 83%); }
+
       @media (max-width: 900px) {
         .repo-card, .lexitiles-card, .sample-card { width: calc(100vw - 60px); height: calc(100vh - 60px); }
       }
@@ -183,44 +164,74 @@
   </head>
   <body data-theme="dark">
     <main id="stage" aria-label="work preview card"></main>
+    <template id="corner-lamp">
+      <div class="art lamp"><img src="sunset.webp" alt="Sunset"><img src="night.webp" alt="Night"><img src="day.webp" alt="Day"></div>
+    </template>
+    <template id="soundq">
+      <div class="art soundq"><img src="soundq-logo.webp" alt="">Sound<span>Q</span></div>
+    </template>
+    <template id="sudoku">
+      <div class="art sudoku">
+        <svg width="252" height="252" viewBox="0 0 27 27">
+          <path d="M1 1h25v25H1zM9.33 1v25M17.67 1v25M1 9.33h25M1 17.67h25" fill="none" stroke="black"/>
+          <path d="M3.2 3.2h4v4h-4zM19.8 11.5h4v4h-4zM11.5 19.8h4v4h-4z"/>
+        </svg>Sudoku
+      </div>
+    </template>
+    <template id="desktop-ambilight">
+      <div class="art ambilight"><div class="monitor"><i></i></div></div>
+    </template>
+    <template id="todos">
+      <div class="art todos"><img src="todos.svg" alt="todos"></div>
+    </template>
+    <template id="aether">
+      <div class="art aether">
+        <svg width="1536" height="864" viewBox="0 0 1536 864">
+          <defs>
+            <linearGradient id="sky" x2="0" y2="1">
+              <stop stop-color="#514984"/><stop offset="1" stop-color="#c4b3fa"/>
+            </linearGradient>
+            <clipPath id="tiles">
+              <rect x="116" y="154" width="759" height="596" rx="42"/>
+              <rect x="903" y="154" width="517" height="284" rx="42"/>
+              <rect x="903" y="466" width="517" height="284" rx="42"/>
+            </clipPath>
+          </defs>
+          <rect x="116" y="74" width="1304" height="48" rx="24" fill="#151630"/>
+          <path d="M160 98h58m30 0h1m28 0h1m28 0h1M1290 98h1m28 0h1m28 0h29" stroke="#c9c1ff" stroke-width="16" stroke-linecap="round"/>
+          <g clip-path="url(#tiles)">
+            <rect width="1536" height="864" fill="url(#sky)"/>
+            <circle cx="532" cy="394" r="141" fill="#fff4ce"/>
+            <path d="M0 680 344 388 509 515 749 350 912 527 1162 325 1540 566V864H0" fill="#564f95"/>
+            <path d="M0 482 295 595 482 484 797 693 1031 562 1218 608 1540 436V864H0" fill="#343266"/>
+            <path d="M0 612 349 735 595 619 718 659 969 516 1225 723 1540 576V864H0" fill="#171933"/>
+            <path d="M242 243h40m-20-20v40m470 9h28m-14-14v28m274-64h34m-17-17v34m251 30h24m-12-12v24" stroke="#fff8df" stroke-width="7"/>
+          </g>
+        </svg>
+      </div>
+    </template>
+    <template id="dicesuki">
+      <div class="art dicesuki">
+        <img src="dicesuki-icon.svg" alt="" />
+        <img src="dicesuki-wordmark.svg" alt="Dicesuki" />
+      </div>
+    </template>
     <script>
-      const cards = {
-        "relay-ide": { kind: "repo", accent: "#78dcff", title: "relay-ide", owner: "donovan-yohan", desc: "A remote web interface for steering real coding-agent sessions from anywhere.", meta: ["TypeScript", "agents", "developer tooling"], icon: "terminal" },
-        "dynamic-workflows": { kind: "repo", accent: "#ffe066", title: "hermes-plugin-dynamic-workflows", owner: "donovan-yohan", desc: "Executable, inspectable agent workflows instead of plans dissolving into transcript fog.", meta: ["Python", "Hermes", "agents"], icon: "flow" },
-        "remote-hosts": { kind: "repo", accent: "#22c55e", title: "hermes-plugin-remote-hosts", owner: "donovan-yohan", desc: "Explicit SSH-backed remote host tools for Hermes, with boundaries you can actually see.", meta: ["Python", "Hermes", "SSH"], icon: "lock" },
-        "carabiner": { kind: "repo", accent: "#ea5b6f", title: "hermes-plugin-carabiner", owner: "donovan-yohan", desc: "Honcho-backed collaboration memory for handoffs, peer feedback, and durable agent relationships.", meta: ["Python", "Hermes", "memory"], icon: "link" },
-        "comfyui-image-backend": { kind: "repo", accent: "#ff4fd8", title: "hermes-plugin-comfyui-image-backend", owner: "donovan-yohan", desc: "A local ComfyUI backend wired into Hermes image generation tool calls.", meta: ["Python", "Hermes", "image gen"], icon: "spark" },
-        "talent-roster": { kind: "repo", accent: "#2dd4bf", title: "hermes-plugin-talent-roster", owner: "donovan-yohan", desc: "Specialist-agent roster routing and Kanban-backed profile assignment for Hermes.", meta: ["Python", "Hermes", "Kanban"], icon: "users" },
-        "open-music-player": { kind: "repo", accent: "#ff82c8", title: "open-music-player", owner: "donovan-yohan", desc: "A local-first music player experiment aimed at waveform-heavy, DJ-ish listening.", meta: ["Dart", "music", "mobile"], icon: "music" },
-        "dicesuki": { kind: "repo", accent: "#f97316", title: "dicesuki", owner: "donovan-yohan", desc: "A 3D dice roller with physics simulation and device-motion controls.", meta: ["TypeScript", "dice", "3D"], icon: "dice" },
-        "belayer": { kind: "repo", accent: "#ea5b6f", title: "belayer", owner: "donovan-yohan", desc: "A multi-repo coding-agent orchestrator built around supervision, recovery, and evidence.", meta: ["Go", "agents", "orchestration"], icon: "mountain" },
-        "lexitiles": { kind: "lexitiles" },
-        "sample-sound": { kind: "sample" }
-      };
-      const icons = {
-        terminal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 9 3 3-3 3"/><path d="M12 16h5"/></svg>',
-        flow: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><path d="M10 6.5h3.5A3.5 3.5 0 0 1 17 10v4"/><path d="M7 10v3.5A3.5 3.5 0 0 0 10.5 17H14"/></svg>',
-        lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14v2"/></svg>',
-        link: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M10 13a5 5 0 0 0 7.07 0l2.12-2.12a5 5 0 0 0-7.07-7.07L11 4.93"/><path d="M14 11a5 5 0 0 0-7.07 0L4.8 13.12a5 5 0 0 0 7.07 7.07L13 19.07"/></svg>',
-        spark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m18 15 .8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8L18 15Z"/></svg>',
-        users: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-        music: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
-        dice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="8.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>',
-        mountain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="m3 20 7-14 4 8 2-4 5 10H3Z"/><path d="m10 6 2.2 3H8.5"/></svg>'
-      };
       const params = new URLSearchParams(location.search);
-      const slug = params.get("slug") || "relay-ide";
+      const slug = params.get("slug") || "soundq";
       const theme = params.get("theme") || "dark";
       document.body.dataset.theme = theme;
-      const data = cards[slug];
       const stage = document.getElementById("stage");
-      if (!data) throw new Error(`unknown card: ${slug}`);
-      if (data.kind === "lexitiles") {
+      const artwork = document.getElementById(slug);
+      if (artwork instanceof HTMLTemplateElement) {
+        stage.style.padding = "0";
+        stage.append(artwork.content.cloneNode(true));
+      } else if (slug === "lexitiles") {
         stage.innerHTML = `<section class="lexitiles-card" aria-label="lexitiles logo"><div class="lexitiles-logo"><span class="lexitile">le</span><span class="lexitile">xi</span><span class="lexitile">ti</span><span class="lexitile">les</span></div></section>`;
-      } else if (data.kind === "sample") {
+      } else if (slug === "sample-sound") {
         stage.innerHTML = `<section class="sample-card" aria-label="sample sound graphic"><div class="sample-sound-tile"><span class="sample-topline"><span class="sample-key">S</span><span class="sample-group">sample</span></span><span class="sample-label">sample</span><span class="sample-caption">button-triggered chaos</span></div><div class="sample-sound-tile"><span class="sample-topline"><span class="sample-key">S</span><span class="sample-group">sound</span></span><span class="sample-label">sound</span><span class="sample-caption">tiny browser soundboard</span></div></section>`;
       } else {
-        stage.innerHTML = `<section class="repo-card" style="--accent:${data.accent}" aria-label="${data.title} repo hero card"><div class="repo-icon">${icons[data.icon] || ""}</div><h1 class="repo-title"><span class="owner">${data.owner}/</span><span class="repo">${data.title}</span></h1><p class="repo-desc">${data.desc}</p><div class="repo-meta">${data.meta.map((item, index) => `<span>${index === 0 ? '<i class="dot"></i>' : ''}${item}</span>`).join("")}</div></section>`;
+        throw new Error(`unknown card: ${slug}`);
       }
     </script>
   </body>
