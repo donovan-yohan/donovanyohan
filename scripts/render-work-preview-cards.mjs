@@ -9,19 +9,8 @@ const sourceHtml = resolve(repoRoot, "design/work-preview-cards/index.html");
 const renderedDir = resolve(process.env.TMPDIR ?? "/tmp", "donovanyohan-work-preview-cards");
 const publicDir = resolve(repoRoot, "public/img/work");
 
-const cards = [
-  "relay-ide",
-  "dynamic-workflows",
-  "remote-hosts",
-  "carabiner",
-  "comfyui-image-backend",
-  "talent-roster",
-  "lexitiles",
-  "sample-sound",
-  "dicesuki",
-  "open-music-player",
-  "belayer",
-];
+const artwork = ["aether", "corner-lamp", "desktop-ambilight", "todos", "soundq", "sudoku"];
+const cards = [...artwork, "lexitiles", "sample-sound", "dicesuki"];
 
 const selectedCards = process.argv.slice(2);
 const unknownCards = selectedCards.filter((slug) => !cards.includes(slug));
@@ -39,7 +28,7 @@ const chromiumCandidates = [
 ].filter(Boolean);
 
 const chromium = chromiumCandidates.find((candidate) => {
-  const result = spawnSync("bash", ["-lc", `command -v ${candidate}`], { encoding: "utf8" });
+  const result = spawnSync("bash", ["-c", 'command -v "$1"', "bash", candidate]);
   return result.status === 0;
 });
 
@@ -76,6 +65,12 @@ const renderPng = (slug, theme) => {
 };
 
 for (const slug of cardsToRender) {
+  if (artwork.includes(slug)) {
+    await sharp(renderPng(slug, "dark"))
+      .webp({ quality: 92 })
+      .toFile(resolve(publicDir, `${slug}-preview.webp`));
+    continue;
+  }
   for (const theme of ["light", "dark"]) {
     const png = renderPng(slug, theme);
     const webp = resolve(publicDir, `${slug}-preview-${theme}.webp`);

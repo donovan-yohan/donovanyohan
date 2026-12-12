@@ -42,43 +42,71 @@ let workProjectsPromise: Promise<WorkProject[]> | null = null;
  */
 export const CURATED_GITHUB_PROJECTS: CuratedGithubProject[] = [
   {
-    repo: "relay-ide",
-    title: "Relay IDE",
+    repo: "sudoku",
+    title: "Sudoku",
     blurb:
-      "A remote web interface for steering real coding-agent sessions from anywhere without pretending the terminal stopped existing.",
-    tags: ["agents", "developer tooling", "typescript"],
-    accent: "#78dcff",
+      "A daily Sudoku with four difficulty levels and interactive lessons that walk you through the next move.",
+    tags: ["puzzles", "lessons", "typescript"],
+    accent: "#d6d6d6",
     language: "TypeScript",
-    image: "/img/work/relay-ide-preview.webp",
-    imageLight: "/img/work/relay-ide-preview-light.webp",
-    imageDark: "/img/work/relay-ide-preview-dark.webp",
-    imageBg: "#07111f",
+    viewUrl: "https://sudoku.donovanyohan.com",
+    image: "/img/work/sudoku-preview.webp",
+    imageBg: "#ffffff",
   },
   {
-    repo: "hermes-plugin-dynamic-workflows",
-    title: "Dynamic Workflows",
+    repo: "Aether",
+    title: "Aether",
     blurb:
-      "A Hermes plugin prototype for letting agents turn plans into executable, inspectable workflows instead of vibes in a transcript.",
-    tags: ["agents", "hermes", "python"],
-    accent: "#ffe066",
-    language: "Python",
-    image: "/img/work/dynamic-workflows-preview.webp",
-    imageLight: "/img/work/dynamic-workflows-preview-light.webp",
-    imageDark: "/img/work/dynamic-workflows-preview-dark.webp",
-    imageBg: "#1e3a5f",
+      "My fork of a tiling desktop for Windows. The launcher can bring a window to your workspace or take you to it.",
+    tags: ["windows", "tiling", "fork"],
+    accent: "#c7b7ff",
+    language: "QML",
+    image: "/img/work/aether-preview.webp",
+    imageBg: "#15132b",
   },
   {
-    repo: "hermes-plugin-remote-hosts",
-    title: "Remote Hosts",
+    repo: "corner-lamp",
+    title: "Corner Lamp",
     blurb:
-      "A Hermes plugin for explicit SSH-backed remote host tools.",
-    tags: ["hermes", "ssh", "python"],
-    accent: "#22c55e",
-    language: "Python",
-    image: "/img/work/remote-hosts-preview.webp",
-    imageLight: "/img/work/remote-hosts-preview-light.webp",
-    imageDark: "/img/work/remote-hosts-preview-dark.webp",
-    imageBg: "#111827",
+      "A digital lava lamp for tall displays. Its colors follow the sun and can sync with your PC lights through Desktop Ambilight.",
+    tags: ["rust", "wgpu", "simulation"],
+    accent: "#ffa3ce",
+    language: "Rust",
+    image: "/img/work/corner-lamp-preview.webp",
+    imageBg: "#281638",
+  },
+  {
+    repo: "desktop-ambilight",
+    title: "Desktop Ambilight",
+    blurb:
+      "Map individual lights to parts of a screen, a window, or Corner Lamp. OpenRGB sends those colors to your PC hardware.",
+    tags: ["windows", "openrgb", "lighting"],
+    accent: "#ffaf68",
+    language: "C#",
+    image: "/img/work/desktop-ambilight-preview.webp",
+    imageBg: "#171624",
+  },
+  {
+    repo: "todos",
+    title: "todos",
+    blurb:
+      "A local task board and CLI that share one SQLite database. Capture a task in the terminal, then drag it across the board.",
+    tags: ["productivity", "bun", "sqlite"],
+    accent: "#e8ff3a",
+    language: "TypeScript",
+    image: "/img/work/todos-preview.webp",
+    imageBg: "#000000",
+  },
+  {
+    repo: "open-music-player",
+    title: "SoundQ",
+    blurb:
+      "A self-hosted music player with a two-deck DJ mixer. Load tracks from your queue and line them up by waveform.",
+    tags: ["music", "dj", "self-hosted"],
+    accent: "#ff9f62",
+    language: "Dart",
+    image: "/img/work/soundq-preview.webp",
+    imageBg: "#000000",
   },
   {
     repo: "snakebyte-studios-portfolio",
@@ -91,45 +119,6 @@ export const CURATED_GITHUB_PROJECTS: CuratedGithubProject[] = [
     image: "/img/work/snakebyte-studios-preview.webp",
     imageBg: "#f2f2f3",
     dateOverride: "2021-10-06",
-  },
-  {
-    repo: "hermes-plugin-carabiner",
-    title: "Carabiner Memory",
-    blurb:
-      "A Hermes plugin for Honcho-backed collaboration memory: handoffs, peer feedback, and agent relationship episodes that actually persist.",
-    tags: ["hermes", "memory", "python"],
-    accent: "#ea5b6f",
-    language: "Python",
-    image: "/img/work/carabiner-preview.webp",
-    imageLight: "/img/work/carabiner-preview-light.webp",
-    imageDark: "/img/work/carabiner-preview-dark.webp",
-    imageBg: "#211529",
-  },
-  {
-    repo: "hermes-plugin-comfyui-image-backend",
-    title: "ComfyUI Backend",
-    blurb:
-      "A ComfyUI image-generation backend for Hermes, bridging local node graphs into the image_generate tool path.",
-    tags: ["hermes", "image gen", "python"],
-    accent: "#ff4fd8",
-    language: "Python",
-    image: "/img/work/comfyui-image-backend-preview.webp",
-    imageLight: "/img/work/comfyui-image-backend-preview-light.webp",
-    imageDark: "/img/work/comfyui-image-backend-preview-dark.webp",
-    imageBg: "#151320",
-  },
-  {
-    repo: "hermes-plugin-talent-roster",
-    title: "Talent Roster",
-    blurb:
-      "A Hermes plugin for teammate roster routing and Kanban-backed profile assignment across specialist agents.",
-    tags: ["hermes", "kanban", "python"],
-    accent: "#2dd4bf",
-    language: "Python",
-    image: "/img/work/talent-roster-preview.webp",
-    imageLight: "/img/work/talent-roster-preview-light.webp",
-    imageDark: "/img/work/talent-roster-preview-dark.webp",
-    imageBg: "#0b1220",
   },
   {
     repo: "quartiles",
@@ -186,32 +175,6 @@ export const CURATED_GITHUB_PROJECTS: CuratedGithubProject[] = [
     imageLight: "/img/work/sample-sound-preview-light.webp",
     imageDark: "/img/work/sample-sound-preview-dark.webp",
     imageBg: "#08060d",
-  },
-  {
-    repo: "open-music-player",
-    title: "Open Music Player",
-    blurb:
-      "A local-first music player experiment aimed at waveform-heavy, DJ-ish listening instead of yet another dead-flat playlist table.",
-    tags: ["music", "mobile", "dart"],
-    accent: "#ff82c8",
-    language: "Dart",
-    image: "/img/work/open-music-player-preview.webp",
-    imageLight: "/img/work/open-music-player-preview-light.webp",
-    imageDark: "/img/work/open-music-player-preview-dark.webp",
-    imageBg: "#101014",
-  },
-  {
-    repo: "belayer",
-    title: "Belayer",
-    blurb:
-      "A multi-repo autonomous coding-agent orchestrator built around supervision, recovery, and making agents leave useful evidence behind.",
-    tags: ["agents", "orchestration", "go"],
-    accent: "#ea5b6f",
-    language: "Go",
-    image: "/img/work/belayer-preview.webp",
-    imageLight: "/img/work/belayer-preview-light.webp",
-    imageDark: "/img/work/belayer-preview-dark.webp",
-    imageBg: "#101820",
   },
   {
     repo: "donovanyohan",
@@ -303,9 +266,11 @@ const loadWorkProjects = async (): Promise<WorkProject[]> => {
   });
 };
 
-const loadCachedWorkProjects = unstable_cache(loadWorkProjects, ["work-projects-v10"], {
-  revalidate: WORK_PROJECTS_REVALIDATE_SECONDS,
-});
+const loadCachedWorkProjects = unstable_cache(
+  loadWorkProjects,
+  ["work-projects", GITHUB_OWNER, JSON.stringify(CURATED_GITHUB_PROJECTS)],
+  { revalidate: WORK_PROJECTS_REVALIDATE_SECONDS }
+);
 
 export const getWorkProjects = async (): Promise<WorkProject[]> => {
   const now = Date.now();

@@ -716,7 +716,7 @@ const Index = ({ workProjects, weather }: IndexProps) => {
         <Box className="historyFrame" id="work">
           <Box className="historyTopRule" aria-hidden="true" />
           <header className="historyHead">
-            <span className={`historyKicker ${gm500.className}`}>Selected deployed projects</span>
+            <span className={`historyKicker ${gm500.className}`}>Selected projects</span>
             <h2 className={`historyTitle ${gm800.className}`}>WORK</h2>
             <p className={`historyLede ${cp400.className}`}>
               Here are a few things I&apos;ve enjoyed building. You can find more of my work on{" "}

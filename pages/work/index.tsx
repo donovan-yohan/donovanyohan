@@ -34,7 +34,7 @@ export default function WorkIndex({ projects }: WorkIndexProps) {
         <title>Work — Donovan Yohan</title>
         <meta
           name="description"
-          content="Selected deployed projects and public GitHub repos by Donovan Yohan, with live projects prioritized."
+          content="Desktop apps, games, and developer tools by Donovan Yohan, with live demos and source code."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <script dangerouslySetInnerHTML={{ __html: themeBootstrap }} />
@@ -46,12 +46,11 @@ export default function WorkIndex({ projects }: WorkIndexProps) {
       <main className="workPage">
         <section className="workFrame">
           <header className="workHead">
-            <span className={`workKicker ${gm500.className}`}>Selected deployed projects</span>
+            <span className={`workKicker ${gm500.className}`}>Selected projects</span>
             <h1 className={`workTitle ${gm800.className}`}>WORK</h1>
             <p className={`workLede ${cp400.className}`}>
-              Live projects come first with a View link; public repos get GitHub
-              links too. The source list stays curated, while GitHub activity is
-              fetched through a daily server cache instead of on every regeneration.
+              These are some of the apps, games, and tools I’ve built. Choose View to try a
+              project in your browser or Repo to see the code on GitHub.
             </p>
           </header>
 
